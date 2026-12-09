@@ -10,6 +10,10 @@ from sklearn.cluster import KMeans
 from mlxtend.preprocessing import TransactionEncoder
 from mlxtend.frequent_patterns import apriori, association_rules
 
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
 
 # =====================================================
 # 1. PAGE CONFIGURATION
@@ -58,18 +62,22 @@ def format_products(value):
 # =====================================================
 
 @st.cache_data
+
 def load_data():
 
-    rfm = pd.read_csv("data/customer_segments.csv")
+    rfm = pd.read_csv(
+        BASE_DIR / "data" / "customer_segments.csv"
+    )
 
-    rules = pd.read_csv("data/market_basket_rules.csv")
+    rules = pd.read_csv(
+        BASE_DIR / "data" / "market_basket_rules.csv"
+    )
 
     frequent_itemsets = pd.read_csv(
-        "data/frequent_products.csv"
+        BASE_DIR / "data" / "frequent_products.csv"
     )
 
     return rfm, rules, frequent_itemsets
-
 
 rfm, rules, frequent_itemsets = load_data()
 
